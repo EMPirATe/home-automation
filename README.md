@@ -37,7 +37,8 @@ To load a private sibling configuration, set `PRIVATE_CONFIG_DIR` to its config 
 ```powershell
 $env:PRIVATE_CONFIG_DIR = '../home-automation-private/config'
 $env:DASHBOARD_CONFIG = '/private-config/dashboard.yaml'
-docker compose up --build
+$env:VITE_LIVE_HOME_ASSISTANT = '1'
+docker compose --env-file .env.local up --build
 ```
 
 The production image is built with `docker build --target production -t home-automation-dashboard .` and serves the preview bundle through nginx on port 80.
