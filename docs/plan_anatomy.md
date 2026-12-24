@@ -1,6 +1,6 @@
 # Plan Anatomy
 
-This document defines the shape of plans for the home automation project. Plans are written before implementation so the intended scope, safety boundaries, and completion conditions are visible to the user and to future agents.
+This document defines the shape of plans for the home automation project. Plans are written before implementation so the intended scope, safety boundaries, and completion conditions are visible to the user and to future agents. Store active plans in `docs/plans/active/` and move verified plans to `docs/plans/completed/`.
 
 ## 1. Context
 
