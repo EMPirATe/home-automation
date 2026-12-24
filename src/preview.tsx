@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { parse } from 'yaml'
 import example from '../configs/example/dashboard.yaml?raw'
