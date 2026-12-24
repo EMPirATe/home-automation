@@ -1,6 +1,6 @@
 # Plan: Home Assistant Dashboard Integration
 
-Status: Awaiting approval  
+Status: In progress  
 Related implementation ticket: [#1](https://github.com/EMPirATe/home-automation/issues/1)
 
 ## Context
@@ -54,3 +54,8 @@ Remove the dashboard resource and test dashboard entry, reload resources, and re
 ## Handoff
 
 Record changed files, tests, approved entities, manual verification results, and remaining risks in ticket #1. Move this plan to `docs/plans/completed/` only after all acceptance criteria pass.
+
+## Current discovery
+
+The repository scaffold is available on this branch. The live Home Assistant host is reachable from the user’s browser session. Exact entity IDs and the Home Assistant configuration directory are still required for the deployment step. No live resource or entity service call has been made in this workstream.
+
