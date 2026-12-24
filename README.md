@@ -22,14 +22,25 @@ Keep additional automation projects in sibling directories. Run node --test dash
 
 ## React dashboard scaffold
 
-From the repository root, run the following with Node.js and npm installed.
+From the repository root, run the following with Docker Desktop running.
+
+```text
+docker compose up --build
+```
+
+Open `http://localhost:4173/`. Docker runs the Vite development server and keeps dependencies inside a named volume.
+
+Run the checks in a disposable container with `docker build --target build .`. The image runs TypeScript checks and both production builds during its build stage.
+
+To load a private sibling configuration, set `PRIVATE_CONFIG_DIR` to its config directory and `DASHBOARD_CONFIG` to `/private-config/dashboard.yaml` before starting Compose.
 
 ```powershell
-npm ci
-npm run dev
-npm test
-npm run build
+$env:PRIVATE_CONFIG_DIR = '../home-automation-private/config'
+$env:DASHBOARD_CONFIG = '/private-config/dashboard.yaml'
+docker compose up --build
 ```
+
+The production image is built with `docker build --target production -t home-automation-dashboard .` and serves the preview bundle through nginx on port 80.
 
 The preview uses simulated controls and loads `configs/example/dashboard.yaml` by default. To preview a private configuration, start the dev server with this PowerShell setting.
 
