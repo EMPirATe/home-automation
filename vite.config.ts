@@ -13,7 +13,7 @@ export default defineConfig({
       configureServer(server) {
         server.middlewares.use('/local-dashboard-config.yaml', async (_req, res) => {
           try {
-            const file = process.env.DASHBOARD_CONFIG ?? 'configs/example/dashboard.yaml'
+            const file = process.env.DASHBOARD_CONFIG?.trim() || 'configs/example/dashboard.yaml'
             const data = await readFile(resolve(file))
             res.setHeader('Content-Type', 'text/yaml; charset=utf-8')
             res.setHeader('Cache-Control', 'no-store')
