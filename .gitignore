@@ -1,0 +1,10 @@
+.env*
+*.local.*
+secrets.yaml
+.storage/
+*.db*
+*.tar*
+*.pem
+*.key
+*.log
+node_modules/

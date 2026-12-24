@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My home · Touch preview</title>
+<style>
+body{background:#09191b;color:#bdd8d0;font:15px system-ui;max-width:1040px;margin:auto;padding:2vw}
+p{text-align:center;margin:10px}
+</style>
+<p>Preview · Tap a device to simulate a change</p>
+<home-panel></home-panel>
+<script src="home-panel.js"></script>
+<script>
+const panel = document.querySelector('home-panel')
+const devices = [
+  {name:'Living room',entity:'light.living_room'},
+  {name:'Kitchen',entity:'light.kitchen'},
+  {name:'Ceiling fan',entity:'fan.living_room'},
+  {name:'Desk lamp',entity:'switch.desk_lamp'},
+  {name:'Bedroom',entity:'light.bedroom'},
+  {name:'Porch',entity:'light.porch'}
+]
+const mock = {
+  states:Object.fromEntries(devices.map((d,i)=>[d.entity,{state:i%3 ? 'off':'on'}])),
+  async callService(domain,action,{entity_id}) {
+    this.states[entity_id].state = action === 'turn_on' ? 'on':'off'
+    panel.hass = this
+  }
+}
+panel.setConfig({devices})
+panel.hass = mock
+</script>

@@ -1,0 +1,13 @@
+views:
+  - title: Home
+    path: home
+    type: panel
+    cards:
+      - type: custom:home-panel
+        devices:
+          - {name: Living room, entity: light.living_room}
+          - {name: Kitchen, entity: light.kitchen}
+          - {name: Ceiling fan, entity: fan.living_room}
+          - {name: Desk lamp, entity: switch.desk_lamp}
+          - {name: Bedroom, entity: light.bedroom}
+          - {name: Porch, entity: light.porch}
