@@ -1,6 +1,6 @@
 # Plan: Home Assistant Dashboard Integration
 
-Status: In progress  
+Status: Verified  
 Related implementation ticket: [#1](https://github.com/EMPirATe/home-automation/issues/1)
 
 ## Context
@@ -65,9 +65,9 @@ The repository scaffold is available on this branch. The live Home Assistant hos
 - The discovery command found the approved light test set.
 - One approved light changed from off to on through the Home Assistant service API and was restored to off.
 - Docker served the private configuration through the local development endpoint.
-- Home Assistant dashboard installation and browser verification remain pending.
+- The connected dashboard was opened from a phone on the private Wi-Fi and operated successfully.
 
 ## Local API access
 
-Use a dedicated non-admin Home Assistant user for local discovery. Store its long-lived token in an ignored `.env.local` file. Run `npm run ha:discover` to read candidate states through the REST API. Discovery does not call device services. Use the WebSocket API for the later live adapter after the approved entity set is recorded.
+Use a dedicated non-admin Home Assistant user for local discovery. Store its long-lived token in an ignored `.env.local` file. Run `npm run ha:discover` to read candidate states through the REST API. Discovery does not call device services.
 
