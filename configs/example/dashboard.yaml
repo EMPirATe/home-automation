@@ -1,0 +1,23 @@
+schema_version: 1
+title: Demo home
+theme: dark
+default_view: home
+views:
+  - id: home
+    title: Overview
+    columns: 3
+    cards:
+      - type: controls
+        title: Quick controls
+        entities:
+          - { id: light.demo, label: Reading lamp }
+          - { id: fan.demo, label: Fan }
+          - { id: switch.demo, label: Desk outlet }
+  - id: evening
+    title: Evening
+    columns: 2
+    cards:
+      - type: controls
+        title: Lighting
+        entities:
+          - { id: light.demo, label: Reading lamp }

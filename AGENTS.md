@@ -43,3 +43,5 @@ Check the diff, commit on a feature branch, push it, and open a pull request. Me
 ## Documentation rule
 
 When a new workstream needs planning, add a Markdown plan under `docs/plans/active/`, include scope, assumptions, approval gates, acceptance criteria, and rollback or recovery notes, then link it from `AGENTS.md` or the relevant issue. Move it to `docs/plans/completed/` after verification and update links.
+
+Review the [architecture overview and decision records](docs/architecture/README.md) when planning changes to the dashboard design or deployment.
