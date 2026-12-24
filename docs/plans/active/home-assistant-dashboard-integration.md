@@ -59,3 +59,7 @@ Record changed files, tests, approved entities, manual verification results, and
 
 The repository scaffold is available on this branch. The live Home Assistant host is reachable from the user’s browser session. Exact entity IDs and the Home Assistant configuration directory are still required for the deployment step. No live resource or entity service call has been made in this workstream.
 
+## Local API access
+
+Use a dedicated non-admin Home Assistant user for local discovery. Store its long-lived token in an ignored `.env.local` file. Run `npm run ha:discover` to read candidate states through the REST API. Discovery does not call device services. Use the WebSocket API for the later live adapter after the approved entity set is recorded.
+

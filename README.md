@@ -42,6 +42,18 @@ docker compose up --build
 
 The production image is built with `docker build --target production -t home-automation-dashboard .` and serves the preview bundle through nginx on port 80.
 
+### Local Home Assistant discovery
+
+Create a dedicated non-admin Home Assistant user for development, create a long-lived access token from that user’s profile, and save the values in an untracked `.env.local` file based on `.env.example`.
+
+```powershell
+Copy-Item .env.example .env.local
+notepad .env.local
+npm run ha:discover
+```
+
+Discovery only reads `/api/states` and prints candidate lights, fans and switches. It does not call device services. Keep the token local and revoke it from Home Assistant when it is no longer needed.
+
 The preview uses simulated controls and loads `configs/example/dashboard.yaml` by default. To preview a private configuration, start the dev server with this PowerShell setting.
 
 ```powershell

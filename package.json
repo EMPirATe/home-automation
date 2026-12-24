@@ -6,7 +6,8 @@
     "dev": "vite --host localhost",
     "test": "tsx --test src/*.test.tsx",
     "check": "tsc --noEmit",
-    "build": "npm run check && vite build && vite build --config vite.card.config.ts"
+    "build": "npm run check && vite build && vite build --config vite.card.config.ts",
+    "ha:discover": "node --env-file=.env.local tools/ha-discover.mjs"
   },
   "dependencies": {
     "react": "^19",
