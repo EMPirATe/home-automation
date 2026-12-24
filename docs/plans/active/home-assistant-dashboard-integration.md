@@ -1,7 +1,6 @@
 # Plan: Home Assistant Dashboard Integration
 
 Status: Awaiting approval  
-Ticket: [#2](https://github.com/EMPirATe/home-automation/issues/2)  
 Related implementation ticket: [#1](https://github.com/EMPirATe/home-automation/issues/1)
 
 ## Context
@@ -54,4 +53,4 @@ Remove the dashboard resource and test dashboard entry, reload resources, and re
 
 ## Handoff
 
-Record changed files, tests, approved entities, manual verification results, and remaining risks in ticket #2. Move this plan to `docs/plans/completed/` only after all acceptance criteria pass.
+Record changed files, tests, approved entities, manual verification results, and remaining risks in ticket #1. Move this plan to `docs/plans/completed/` only after all acceptance criteria pass.
