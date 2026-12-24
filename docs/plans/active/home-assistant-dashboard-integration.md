@@ -1,6 +1,6 @@
 # Plan: Home Assistant Dashboard Integration
 
-Status: Awaiting approval  
+Status: In progress  
 Related implementation ticket: [#1](https://github.com/EMPirATe/home-automation/issues/1)
 
 ## Context
@@ -54,3 +54,20 @@ Remove the dashboard resource and test dashboard entry, reload resources, and re
 ## Handoff
 
 Record changed files, tests, approved entities, manual verification results, and remaining risks in ticket #1. Move this plan to `docs/plans/completed/` only after all acceptance criteria pass.
+
+## Current discovery
+
+The repository scaffold is available on this branch. The live Home Assistant host is reachable from the user’s browser session. Exact entity IDs and the Home Assistant configuration directory are still required for the deployment step. No live resource or entity service call has been made in this workstream.
+
+## Discovery evidence
+
+- The local REST API token works for the dedicated non-admin development user.
+- The discovery command found the approved light test set.
+- One approved light changed from off to on through the Home Assistant service API and was restored to off.
+- Docker served the private configuration through the local development endpoint.
+- Home Assistant dashboard installation and browser verification remain pending.
+
+## Local API access
+
+Use a dedicated non-admin Home Assistant user for local discovery. Store its long-lived token in an ignored `.env.local` file. Run `npm run ha:discover` to read candidate states through the REST API. Discovery does not call device services. Use the WebSocket API for the later live adapter after the approved entity set is recorded.
+

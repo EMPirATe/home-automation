@@ -1,4 +1,5 @@
 .env*
+!.env.example
 *.local.*
 secrets.yaml
 .storage/
@@ -8,3 +9,4 @@ secrets.yaml
 *.key
 *.log
 node_modules/
+dist/

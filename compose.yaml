@@ -1,0 +1,20 @@
+services:
+  dashboard:
+    build:
+      context: .
+      target: development
+    ports:
+      - "4173:5173"
+    environment:
+      DASHBOARD_CONFIG: ${DASHBOARD_CONFIG:-}
+      HA_URL: ${HA_URL:-}
+      HA_TOKEN: ${HA_TOKEN:-}
+      VITE_LIVE_HOME_ASSISTANT: ${VITE_LIVE_HOME_ASSISTANT:-1}
+    volumes:
+      - .:/app
+      - dashboard_node_modules:/app/node_modules
+      - ${PRIVATE_CONFIG_DIR:-./configs/example}:/private-config:ro
+    command: npm run dev -- --host 0.0.0.0
+
+volumes:
+  dashboard_node_modules:

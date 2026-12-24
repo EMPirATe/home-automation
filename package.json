@@ -1,0 +1,29 @@
+{
+  "name": "home-automation-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host localhost",
+    "test": "tsx --test src/*.test.tsx",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build && vite build --config vite.card.config.ts",
+    "ha:discover": "node --env-file=.env.local tools/ha-discover.mjs"
+  },
+  "dependencies": {
+    "react": "^19",
+    "react-dom": "^19",
+    "yaml": "^2",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "tailwindcss": "^4",
+    "tsx": "^4",
+    "typescript": "~5.9.0",
+    "vite": "^7"
+  }
+}
